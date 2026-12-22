@@ -922,6 +922,21 @@ body.menu-fixed .tearcv{display:block}
 .lb__count{position:absolute;bottom:22px;left:0;right:0;text-align:center;color:var(--bone);font-size:13px;letter-spacing:.12em;opacity:.7}
 @media (max-width:600px){ .lb__prev,.lb__next{top:auto;bottom:16px;margin:0} .lb__prev{left:16px} .lb__next{right:16px} .lb__close{top:14px;right:14px} }   /* keep her face in the blob */
 /* banner opacity follows scroll position (see heroFade) */
+/* shop: tags + artist/price dropdowns in one row, dropdowns styled as tags */
+.srow{align-items:center}
+.srow__chips{display:contents}
+.chipsel{position:relative;display:inline-flex}
+.chipsel select{appearance:none;-webkit-appearance:none;padding:.6em 2.4em .6em 1.2em;border:1.5px solid rgba(51,51,51,.25);border-radius:99px;background:transparent;
+  font:inherit;font-size:clamp(12px,.9vw,16px);font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--charcoal);cursor:pointer;transition:background .4s var(--ease),color .4s,border-color .4s}
+.chipsel::after{content:"";position:absolute;right:1.1em;top:50%;width:.45em;height:.45em;margin-top:-.35em;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg);pointer-events:none;color:var(--charcoal);font-size:clamp(12px,.9vw,16px)}
+.chipsel select:hover{border-color:var(--charcoal)}
+.chipsel select:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.chipsel.on select{background:var(--charcoal);border-color:var(--charcoal);color:var(--bone)}
+.chipsel.on::after{color:var(--bone)}
+.chipsel option{text-transform:none;color:var(--charcoal);background:var(--card)}
+.srow .sfilter__reset{height:auto;padding:.6em .4em}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.snone{margin-top:28px}
 /* Still Beating title sits on its own dark gray block, so it reads apart from the photo */
 .cafe2__title{width:fit-content;background:#333333;color:var(--bone);-webkit-text-stroke:0;padding:.2em .32em .14em;border-radius:var(--r-img,14px);box-shadow:0 30px 60px -28px rgba(0,0,0,.55)}
 /* ---- Dec 22: hero slideshow + vertical logo ---- */
@@ -1442,13 +1457,13 @@ body.menu-fixed .tearcv{display:block}
     <span class="vline" data-reveal></span>
   </section>
   <section class="wrap">
-    <div class="chips" id="shopChips"></div>
-    <div class="sfilters">
-      <label class="sfilter"><span>Artist</span><select id="fArtist"><option value="all">All artists</option></select></label>
-      <label class="sfilter"><span>Price</span><select id="fPrice">
+    <div class="chips srow">
+      <div class="srow__chips" id="shopChips"></div>
+      <label class="chipsel"><span class="sr-only">Artist</span><select id="fArtist"><option value="all">All artists</option></select></label>
+      <label class="chipsel"><span class="sr-only">Price</span><select id="fPrice">
         <option value="all">Any price</option><option value="0-50">Under $50</option><option value="50-250">$50 – $250</option>
         <option value="250-500">$250 – $500</option><option value="500-99999">$500 +</option></select></label>
-      <button class="sfilter__reset" id="fReset" type="button" hidden>Clear filters</button>
+      <button class="sfilter__reset" id="fReset" type="button" hidden>Clear</button>
     </div>
     <p class="snone" id="shopNone" hidden>No products match these filters. <button type="button" id="fReset2">Clear filters</button></p>
     <div class="shop-grid" id="shopGrid"></div>
@@ -1797,6 +1812,8 @@ function shopFilter(){
     c.classList.toggle('out', !ok); if (ok){ c.classList.add('in'); shown++; }
   });
   $('#shopNone').hidden = shown > 0;
+  $('#fArtist').parentNode.classList.toggle('on', artist !== 'all');
+  $('#fPrice').parentNode.classList.toggle('on', pr[0] !== 'all');
   $('#fReset').hidden = artist === 'all' && pr[0] === 'all' && kind === 'all';
 }
 /* ---------- events calendar (month view) ---------- */
@@ -1840,7 +1857,7 @@ function renderStatic(){
     return '<button class="chip'+(i?'':' on')+'" data-shopchip="'+c[0]+'">'+c[1]+'</button>'; }).join('');
   /* artist list = artists who have work in the shop, plus Fragments Made Whole for the merchandise */
   $('#fArtist').innerHTML += ARTISTS.filter(function(a){ return PRODUCTS.some(function(p){ return p.artist === a.id; }); })
-    .map(function(a){ return '<option value="'+a.id+'">'+esc(a.name)+'</option>'; }).join('') + '<option value="fmw">Fragments Made Whole (merch)</option>';
+    .map(function(a){ return '<option value="'+a.id+'">'+esc(a.name)+'</option>'; }).join('') + '<option value="fmw">FMW merch</option>';
 }
 
 function renderArtist(id){
