@@ -923,7 +923,7 @@ body.menu-fixed .tearcv{display:block}
 @media (max-width:600px){ .lb__prev,.lb__next{top:auto;bottom:16px;margin:0} .lb__prev{left:16px} .lb__next{right:16px} .lb__close{top:14px;right:14px} }   /* keep her face in the blob */
 /* banner opacity follows scroll position (see heroFade) */
 /* Still Beating title sits on its own dark gray block, so it reads apart from the photo */
-.cafe2__title{width:fit-content;background:#333333;color:var(--bone);-webkit-text-stroke:0;padding:.2em .32em .14em;border-radius:6px;box-shadow:0 30px 60px -28px rgba(0,0,0,.55)}
+.cafe2__title{width:fit-content;background:#333333;color:var(--bone);-webkit-text-stroke:0;padding:.2em .32em .14em;border-radius:var(--r-img,14px);box-shadow:0 30px 60px -28px rgba(0,0,0,.55)}
 /* ---- Dec 22: hero slideshow + vertical logo ---- */
 .hero__slides,.hs{position:absolute;inset:0}
 .hs{opacity:0;transition:opacity 1.8s cubic-bezier(.45,0,.25,1);overflow:hidden}
@@ -1140,7 +1140,6 @@ body.menu-fixed .tearcv{display:block}
     <div class="cafe2__panel" aria-hidden="true"><img class="cafe2__heart" id="heart" alt=""></div>
     <div class="cafe2__img"><div class="reveal-img" data-reveal><img data-img="still-beating-cafe.png" alt=""></div></div>
     <div class="cafe2__txt">
-      <p class="eyebrow" data-reveal="up">Cafe</p>
       <h2 class="cafe2__title" data-reveal="lines">Still<br>Beating</h2>
       <strong data-reveal="up" data-delay="150">Coffee, conversation and a reason to stay a while.</strong>
       <p class="lede" data-reveal="up" data-delay="250">Still Beating is our adjoining cafe - a relaxed space for creatives, neighbors and visitors to meet, work, talk and refuel. Great coffee, thoughtful food and a warm, welcoming atmosphere.</p>
